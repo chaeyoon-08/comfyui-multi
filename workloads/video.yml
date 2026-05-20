@@ -1,0 +1,21 @@
+description: "comfyui video mode (Wan 2.2 TI2V-5B)"
+cuda: "12090"
+sharedMemory: 16
+
+containers:
+  - repo: ghcr.io
+    containerImage: chaeyoon-08/comfyui-multi:latest
+    port: 8188
+    maxConnection: 20
+    isCredential: false
+    containerEnvs:
+      - SERVICE_MODE: "video"
+      - PIP_EXTRA_PACKAGES: "--upgrade --force-reinstall torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128"
+      - MODELS_DIFFUSION_URLS: "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
+      - MODELS_VAE_URLS: "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors"
+      - MODELS_TEXT_ENCODERS_URLS: "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    userStorages:
+      - "96": "/workspace/ComfyUI/output/"
+
+gpuSpecs:
+  - gpuCode: "025"

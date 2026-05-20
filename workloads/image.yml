@@ -1,0 +1,21 @@
+description: "comfyui image mode (FLUX.2-dev FP8)"
+cuda: "12090"
+sharedMemory: 16
+
+containers:
+  - repo: ghcr.io
+    containerImage: chaeyoon-08/comfyui-multi:latest
+    port: 8188
+    maxConnection: 20
+    isCredential: false
+    containerEnvs:
+      - SERVICE_MODE: "image"
+      - HUGGINGFACE_TOKEN: "hf_REPLACE_WITH_YOUR_TOKEN"
+      - MODELS_DIFFUSION_URLS: "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/diffusion_models/flux2_dev_fp8mixed.safetensors"
+      - MODELS_VAE_URLS: "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors"
+      - MODELS_TEXT_ENCODERS_URLS: "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/text_encoders/mistral_3_small_flux2_bf16.safetensors"
+    userStorages:
+      - "96": "/workspace/ComfyUI/output/"
+
+gpuSpecs:
+  - gpuCode: "025"

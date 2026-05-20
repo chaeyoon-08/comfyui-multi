@@ -1,0 +1,20 @@
+description: "comfyui audio mode (Chatterbox via TTS-Audio-Suite)"
+cuda: "12090"
+sharedMemory: 16
+
+containers:
+  - repo: ghcr.io
+    containerImage: chaeyoon-08/comfyui-multi:latest
+    port: 8188
+    maxConnection: 20
+    isCredential: false
+    containerEnvs:
+      - SERVICE_MODE: "audio"
+      # TTS-Audio-Suite의 install.py가 Chatterbox 모델을 자동 다운로드합니다.
+      # 추가 TTS 모델을 미리 받고 싶으면 MODELS_TTS_URLS 사용:
+      # - MODELS_TTS_URLS: "<엔진 모델 URL>"
+    userStorages:
+      - "96": "/workspace/ComfyUI/output/"
+
+gpuSpecs:
+  - gpuCode: "025"

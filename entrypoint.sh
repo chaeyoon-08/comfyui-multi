@@ -95,11 +95,11 @@ download_url() {
     fi
 
     log "DOING" "${folder}/${file_name}"
-    local auth_header=()
+    local curl_args=(-L --fail --progress-bar -o "$target")
     if [ -n "${HUGGINGFACE_TOKEN:-}" ] && [[ "$url" == *"huggingface.co"* ]]; then
-        auth_header=(--header="Authorization: Bearer ${HUGGINGFACE_TOKEN}")
+        curl_args+=(-H "Authorization: Bearer ${HUGGINGFACE_TOKEN}")
     fi
-    wget -q --show-progress "${auth_header[@]}" -O "$target" "$url" || { log "ERROR" "Failed: ${url}"; rm -f "$target"; return 1; }
+    curl "${curl_args[@]}" "$url" || { log "ERROR" "Failed: ${url}"; rm -f "$target"; return 1; }
     log "OK" "${folder}/${file_name}"
 }
 
